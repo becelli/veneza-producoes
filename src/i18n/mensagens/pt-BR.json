@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "siteName": "Veneza Produções",
+    "defaultTitle": "Veneza Produções | Produção cultural erudita em Andradina, SP",
+    "defaultDescription": "Produção de música clássica, teatro, música sacra e eventos culturais em Andradina, São Paulo. Excelência artística para igrejas, municípios, empresas e celebrações."
+  },
+  "nav": {
+    "inicio": "Início",
+    "sobre": "Sobre Nós",
+    "servicos": "Serviços",
+    "portfolio": "Portfólio",
+    "agenda": "Agenda",
+    "trabalheConosco": "Trabalhe Conosco",
+    "contato": "Contato",
+    "abrirMenu": "Abrir menu",
+    "fecharMenu": "Fechar menu",
+    "menuPrincipal": "Menu principal",
+    "pularParaConteudo": "Pular para o conteúdo"
+  },
+  "comum": {
+    "saibaMais": "Saiba mais",
+    "solicitarOrcamento": "Solicitar orçamento",
+    "falarNoWhatsApp": "Falar no WhatsApp",
+    "verAgenda": "Ver agenda",
+    "verPortfolio": "Ver portfólio",
+    "voltarInicio": "Voltar ao início",
+    "placeholderMidia": "Imagem ilustrativa — mídia final a ser fornecida pelo cliente",
+    "conteudoProvisorio": "Texto provisório — revisar com o cliente antes do lançamento",
+    "whatsappPlaceholderAviso": "Número de WhatsApp provisório (placeholder). Substituir antes do lançamento.",
+    "carregarMais": "Carregar mais",
+    "todos": "Todos",
+    "enviar": "Enviar",
+    "enviando": "Enviando…",
+    "obrigatorio": "obrigatório",
+    "opcional": "opcional"
+  },
+  "rodape": {
+    "descricao": "Produção cultural erudita em Andradina, São Paulo — música clássica, teatro, música sacra e eventos culturais.",
+    "navegacao": "Navegação",
+    "contato": "Contato",
+    "endereco": "Andradina, SP — Brasil",
+    "direitos": "Todos os direitos reservados.",
+    "privacidade": "Política de Privacidade",
+    "gestao": "Área de gestão"
+  },
+  "home": {
+    "heroTitulo": "Produção cultural com excelência erudita",
+    "heroSubtitulo": "Música clássica, teatro, música sacra e eventos culturais pensados com rigor artístico e cuidado humano — em Andradina, SP, e região.",
+    "sobreTitulo": "Sobre a Veneza Produções",
+    "sobreTexto": "Somos uma produtora de artes voltada à cultura erudita: concertos, celebrações litúrgicas, apresentações teatrais e eventos privados ou institucionais que valorizam a qualidade artística e a experiência do público.",
+    "servicosTitulo": "Nossos serviços",
+    "servicosSubtitulo": "Soluções sob medida para igrejas, municípios, empresas e celebrações particulares.",
+    "eventoTitulo": "Próximo destaque na agenda",
+    "eventoVazio": "Nenhum evento em destaque no momento. Consulte a agenda completa ou fale conosco para produzir o seu.",
+    "ctaTitulo": "Vamos produzir o seu próximo evento?",
+    "ctaTexto": "Conte-nos sobre a ocasião. Montamos propostas alinhadas ao repertório, ao espaço e ao público."
+  },
+  "sobre": {
+    "titulo": "Sobre Nós",
+    "subtitulo": "Uma produtora dedicada à cultura erudita em Andradina e no Oeste Paulista.",
+    "historiaTitulo": "Nossa história",
+    "historiaTexto": "A Veneza Produções nasce do compromisso com a arte de excelência: reunir músicos, atores e equipes técnicas para criar experiências culturais memoráveis — do concerto de câmara à ordenação sacerdotal, do espetáculo teatral ao evento corporativo com sensibilidade artística.",
+    "missaoTitulo": "Missão",
+    "missaoTexto": "Democratizar o acesso a produções culturais de alto nível, com organização impecável e respeito à identidade de cada celebração ou apresentação.",
+    "valoresTitulo": "Valores",
+    "valor1": "Excelência artística e técnica",
+    "valor2": "Cuidado com o sagrado e com o público",
+    "valor3": "Parceria transparente com clientes e artistas",
+    "posicionamentoTitulo": "Posicionamento erudito",
+    "posicionamentoTexto": "Trabalhamos com repertórios clássicos e contemporâneos de qualidade, direção cênica responsável e produção que eleva a experiência — sem abrir mão da acessibilidade e do acolhimento."
+  },
+  "servicos": {
+    "titulo": "Serviços",
+    "subtitulo": "Produção completa para casamentos, música sacra, eventos culturais e teatro.",
+    "processoTitulo": "Como trabalhamos",
+    "passo1Titulo": "Conversa inicial",
+    "passo1Texto": "Entendemos a ocasião, o espaço, o público e o orçamento.",
+    "passo2Titulo": "Proposta artística",
+    "passo2Texto": "Definimos repertório, elenco, equipe técnica e cronograma.",
+    "passo3Titulo": "Produção e realização",
+    "passo3Texto": "Cuidamos da execução com rigor, pontualidade e presença artística.",
+    "casamentos": {
+      "titulo": "Casamentos",
+      "resumo": "Música e atmosfera sofisticada para cerimônia e recepção.",
+      "descricao": "Produzimos a trilha sonora e a experiência musical do seu casamento — da entrada dos noivos à recepção — com músicos selecionados e repertório clássico ou contemporâneo de qualidade.",
+      "aplicacoes": [
+        "Cerimônia religiosa ou civil",
+        "Entrada e saída dos noivos",
+        "Recepção e jantar",
+        "Momentos especiais sob encomenda"
+      ],
+      "diferenciais": [
+        "Curadoria musical alinhada ao casal",
+        "Equipes experientes em espaços religiosos e salões",
+        "Ensaios e pontualidade na execução"
+      ],
+      "faq": [
+        {
+          "pergunta": "Vocês atendem apenas Andradina?",
+          "resposta": "Atendemos Andradina e região. Avaliamos deslocamentos sob consulta."
+        },
+        {
+          "pergunta": "É possível personalizar o repertório?",
+          "resposta": "Sim. Montamos o repertório com base no gosto do casal e no estilo da celebração."
+        }
+      ]
+    },
+    "musicaSacra": {
+      "titulo": "Música Sacra",
+      "resumo": "Liturgia, ordenações sacerdotais e celebrações com repertório adequado.",
+      "descricao": "Produzimos música litúrgica e sacra com respeito ao rito e à tradição — incluindo missas solenes, ordenações sacerdotais e celebrações especiais.",
+      "aplicacoes": [
+        "Missas e celebrações litúrgicas",
+        "Ordenações sacerdotais",
+        "Festas padroeiras e solenidades",
+        "Concertos de música sacra"
+      ],
+      "diferenciais": [
+        "Repertório alinhado à liturgia",
+        "Experiência em celebrações solenes",
+        "Cuidado com o silêncio, o tempo e a sacralidade do espaço"
+      ],
+      "faq": [
+        {
+          "pergunta": "Vocês trabalham com coral e orquestra?",
+          "resposta": "Sim. Escalas variam de formação de câmara a conjuntos maiores, conforme o projeto."
+        },
+        {
+          "pergunta": "Atendem ordenações sacerdotais?",
+          "resposta": "Sim. Este é um dos nossos focos em música sacra."
+        }
+      ]
+    },
+    "eventosCulturais": {
+      "titulo": "Eventos Culturais",
+      "resumo": "Apresentações para municípios, instituições e empresas.",
+      "descricao": "Idealizamos e produzimos eventos culturais públicos e corporativos — concertos, apresentações temáticas e programações que fortalecem a identidade cultural da cidade ou da organização.",
+      "aplicacoes": [
+        "Concertos e festivais municipais",
+        "Aberturas e apresentações institucionais",
+        "Eventos corporativos com programação cultural",
+        "Celebrações cívicas e datas comemorativas"
+      ],
+      "diferenciais": [
+        "Produção completa, da concepção à execução",
+        "Diálogo com secretarias e comunicação institucional",
+        "Experiências acessíveis e memoráveis para o público"
+      ],
+      "faq": [
+        {
+          "pergunta": "Vocês emitem documentação para órgãos públicos?",
+          "resposta": "Sim. Trabalhamos com a documentação necessária sob demanda do contratante."
+        }
+      ]
+    },
+    "teatro": {
+      "titulo": "Teatro",
+      "resumo": "Produções e apresentações cênicas com direção e equipe especializadas.",
+      "descricao": "Desenvolvemos e apoiamos produções teatrais — montagens, leituras dramatizadas e apresentações cênicas — com atenção ao texto, à direção e à experiência do espectador.",
+      "aplicacoes": [
+        "Espetáculos teatrais",
+        "Leituras dramatizadas",
+        "Apresentações em espaços culturais",
+        "Projetos educativos e comunitários"
+      ],
+      "diferenciais": [
+        "Curadoria artística responsável",
+        "Equipes de cena, técnica e produção",
+        "Adaptabilidade a diferentes espaços"
+      ],
+      "faq": [
+        {
+          "pergunta": "Vocês fazem apenas produção ou também direção?",
+          "resposta": "Atuamos em produção e podemos articular direção e elenco conforme o projeto."
+        }
+      ]
+    }
+  },
+  "portfolio": {
+    "titulo": "Portfólio",
+    "subtitulo": "Registros de produções em música, teatro, eventos e música sacra.",
+    "filtros": "Filtrar por segmento",
+    "vazio": "Nenhum item publicado neste segmento ainda.",
+    "reproduzirVideo": "Reproduzir vídeo",
+    "segmentos": {
+      "todos": "Todos",
+      "musica": "Música",
+      "teatro": "Teatro",
+      "eventos": "Eventos",
+      "musica-sacra": "Música Sacra"
+    }
+  },
+  "agenda": {
+    "titulo": "Agenda",
+    "subtitulo": "Próximos eventos e apresentações da Veneza Produções.",
+    "vazio": "Não há eventos futuros publicados no momento. Volte em breve ou fale conosco para produzir o seu.",
+    "comprarIngressos": "Comprar ingressos",
+    "local": "Local",
+    "status": {
+      "agendado": "Agendado",
+      "adiado": "Adiado",
+      "cancelado": "Cancelado",
+      "esgotado": "Esgotado"
+    }
+  },
+  "trabalheConosco": {
+    "titulo": "Trabalhe Conosco",
+    "subtitulo": "Artistas, músicos e atores: candidate-se ou consulte aberturas de audição.",
+    "oportunidadesTitulo": "Oportunidades e audições",
+    "oportunidadesVazio": "Não há oportunidades abertas no momento. Você ainda pode enviar seu perfil pelo formulário abaixo.",
+    "formTitulo": "Envie seu perfil",
+    "formTexto": "Preencha os dados e compartilhe links do seu portfólio ou currículo. Não solicitamos upload de arquivos nesta etapa."
+  },
+  "contato": {
+    "titulo": "Contato",
+    "subtitulo": "Solicite um orçamento ou tire dúvidas sobre produção cultural.",
+    "formTitulo": "Envie uma mensagem",
+    "canaisTitulo": "Canais diretos",
+    "mapaTitulo": "Onde estamos",
+    "mapaTexto": "Andradina, São Paulo — Brasil. Endereço exato a confirmar com o cliente.",
+    "abrirMapa": "Abrir no mapa",
+    "email": "E-mail",
+    "whatsapp": "WhatsApp",
+    "endereco": "Endereço"
+  },
+  "formularios": {
+    "nome": "Nome completo",
+    "email": "E-mail",
+    "telefone": "Telefone / WhatsApp",
+    "cidade": "Cidade",
+    "uf": "UF",
+    "tipoEvento": "Tipo de evento",
+    "dataEstimada": "Data estimada",
+    "mensagem": "Mensagem",
+    "areaArtistica": "Área artística",
+    "experiencia": "Resumo da experiência",
+    "linksPortfolio": "Links de portfólio ou currículo",
+    "oportunidadeInteresse": "Oportunidade de interesse",
+    "consentimento": "Li e concordo com a Política de Privacidade e autorizo o tratamento dos meus dados para retorno deste contato.",
+    "honeypot": "Não preencha este campo",
+    "tiposEvento": {
+      "casamento": "Casamento",
+      "musica-sacra": "Música sacra / liturgia",
+      "evento-cultural": "Evento cultural",
+      "teatro": "Teatro",
+      "outro": "Outro"
+    },
+    "areas": {
+      "musica": "Música",
+      "teatro": "Teatro",
+      "tecnica": "Equipe técnica",
+      "producao": "Produção",
+      "outra": "Outra"
+    },
+    "sucessoContato": "Mensagem enviada com sucesso. Retornaremos em breve.",
+    "sucessoTalentos": "Candidatura enviada com sucesso. Agradecemos o interesse.",
+    "erroGenerico": "Não foi possível enviar. Tente novamente em instantes.",
+    "erroValidacao": "Verifique os campos destacados e tente novamente.",
+    "erroTurnstile": "Confirme que você não é um robô e tente novamente."
+  },
+  "privacidade": {
+    "titulo": "Política de Privacidade",
+    "subtitulo": "Informações sobre o tratamento de dados pessoais (texto provisório — validar juridicamente).",
+    "atualizacao": "Última atualização: julho de 2026."
+  },
+  "notFound": {
+    "titulo": "Página não encontrada",
+    "texto": "O endereço acessado não existe ou foi movido."
+  }
+}

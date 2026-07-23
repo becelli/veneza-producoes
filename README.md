@@ -1,29 +1,80 @@
-# Create T3 App
+# Veneza Produções
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+Site de marketing da **Veneza Produções** — produção cultural erudita em Andradina, SP.
 
-## What's next? How do I make an app with this?
+## Stack
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+- Next.js 15 (App Router) + React 19 + TypeScript
+- Tailwind CSS 4
+- next-intl (pt-BR)
+- Sanity CMS (Agenda, Portfólio, oportunidades, configurações)
+- Resend + Cloudflare Turnstile (formulários)
+- Vitest (testes unitários)
+- Deploy recomendado: Vercel
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## Desenvolvimento
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+```bash
+cp .env.example .env
+bun install
+bun run dev
+```
 
-## Learn More
+Sem `NEXT_PUBLIC_SANITY_PROJECT_ID`, o site usa conteúdo local de fallback.
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## Scripts
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+- `bun run dev` — servidor de desenvolvimento
+- `bun run build` / `bun run start` — produção
+- `bun run typecheck` / `bun run lint` / `bun run check`
+- `bun run test` — testes unitários
+- `bun run format:write` — Prettier
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+## Rotas
 
-## How do I deploy this?
+- `/` — Home
+- `/sobre`
+- `/servicos` (+ casamentos, musica-sacra, eventos-culturais, teatro)
+- `/portfolio`
+- `/agenda`
+- `/trabalhe-conosco`
+- `/contato`
+- `/politica-de-privacidade`
+- `/gestao` — Sanity Studio (não indexado)
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+## CMS (Sanity)
+
+1. Crie um projeto em [sanity.io](https://www.sanity.io)
+2. Preencha `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`
+3. Opcional: `SANITY_API_TOKEN`, `SANITY_REVALIDATE_SECRET`
+4. Acesse `/gestao` e publique Agenda/Portfólio/oportunidades/configurações
+5. Configure webhook de publicação apontando para `/api/revalidar-conteudo` com header `x-sanity-secret`
+
+## Formulários
+
+Configure:
+
+- `RESEND_API_KEY`
+- `EMAIL_REMETENTE` (domínio verificado no Resend)
+- `EMAIL_DESTINO_CONTATO`
+- `EMAIL_DESTINO_TALENTOS`
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` (opcional em dev)
+
+Sem Resend em desenvolvimento, o envio é **simulado** no log do servidor.
+
+## Placeholders antes do lançamento
+
+- Número real de WhatsApp (`NEXT_PUBLIC_WHATSAPP_NUMBER` / Sanity)
+- Fotos, vídeos, logotipo e textos finais
+- Endereço exato e mapa
+- Credenciais Sanity, Resend, Turnstile e domínio Vercel
+- Revisão jurídica da Política de Privacidade
+
+## Checklist de qualidade
+
+- [ ] `bun run check && bun run test && bun run build`
+- [ ] Navegação e formulários por teclado
+- [ ] Lighthouse mobile nas rotas críticas
+- [ ] Substituir WhatsApp placeholder
+- [ ] Publicar conteúdo real no Sanity
+- [ ] Configurar domínio e e-mail de produção

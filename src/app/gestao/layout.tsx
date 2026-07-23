@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Gestão | Veneza Produções",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
+
+export default function GestaoLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  return children;
+}
