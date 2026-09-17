@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import { cn } from "~/lib/utils";
 
@@ -10,27 +8,28 @@ type MidiaPlaceholderProps = {
   proporcao?: "video" | "quadrado" | "retrato";
 };
 
-export function MidiaPlaceholder({
+export async function MidiaPlaceholder({
   rotulo,
   className,
   proporcao = "video",
 }: MidiaPlaceholderProps) {
-  const t = useTranslations("comum");
+  const t = await getTranslations("comum");
+  const texto = rotulo ?? t("placeholderMidia");
 
   return (
     <div
       className={cn(
-        "varredura-luz flex items-center justify-center border border-dashed border-topazio/35 bg-elevado/80 px-4 text-center",
+        "varredura-luz border-topazio/35 bg-elevado/80 flex items-center justify-center border border-dashed px-4 text-center",
         proporcao === "video" && "aspect-video",
         proporcao === "quadrado" && "aspect-square",
         proporcao === "retrato" && "aspect-[3/4]",
         className,
       )}
       role="img"
-      aria-label={rotulo ?? t("placeholderMidia")}
+      aria-label={texto}
     >
-      <span className="max-w-[16rem] text-xs leading-relaxed text-tinta-suave sm:text-sm">
-        {rotulo ?? t("placeholderMidia")}
+      <span className="text-tinta-suave max-w-[16rem] text-xs leading-relaxed sm:text-sm">
+        {texto}
       </span>
     </div>
   );

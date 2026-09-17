@@ -79,6 +79,9 @@ export default async function RootLayout({
       className={`${cormorant.variable} ${sourceSans.variable}`}
     >
       <body className="flex min-h-screen flex-col">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <NextIntlClientProvider messages={messages}>
           <JsonLd data={[organizationLd, websiteLd]} />
           {children}

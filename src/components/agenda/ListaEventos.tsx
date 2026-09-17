@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import { CartaoEvento } from "~/components/agenda/CartaoEvento";
 import { RevealItem, RevealStagger } from "~/components/motion/Reveal";
@@ -10,12 +8,12 @@ type ListaEventosProps = {
   eventos: EventoAgenda[];
 };
 
-export function ListaEventos({ eventos }: ListaEventosProps) {
-  const t = useTranslations("agenda");
+export async function ListaEventos({ eventos }: ListaEventosProps) {
+  const t = await getTranslations("agenda");
 
   if (eventos.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-linha bg-elevado p-8 text-center text-tinta-suave">
+      <p className="border-linha bg-elevado text-tinta-suave rounded-2xl border border-dashed p-8 text-center">
         {t("vazio")}
       </p>
     );

@@ -35,16 +35,27 @@ export function HeroCena({
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
       <div>
         {eyebrow ? (
-          <motion.div {...item(0)}>{eyebrow}</motion.div>
+          <motion.div data-reveal {...item(0)}>
+            {eyebrow}
+          </motion.div>
         ) : null}
-        <motion.div {...item(0.08)}>{titulo}</motion.div>
+        <motion.div data-reveal {...item(0.08)}>
+          {titulo}
+        </motion.div>
         {subtitulo ? (
-          <motion.div {...item(0.16)}>{subtitulo}</motion.div>
+          <motion.div data-reveal {...item(0.16)}>
+            {subtitulo}
+          </motion.div>
         ) : null}
-        {acoes ? <motion.div {...item(0.24)}>{acoes}</motion.div> : null}
+        {acoes ? (
+          <motion.div data-reveal {...item(0.24)}>
+            {acoes}
+          </motion.div>
+        ) : null}
       </div>
       {midia ? (
         <motion.div
+          data-reveal
           {...(reduzir
             ? undefined
             : {

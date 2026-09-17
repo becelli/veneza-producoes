@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import { MidiaPlaceholder } from "~/components/ui/MidiaPlaceholder";
 import type { MidiaPortfolio } from "~/types/conteudo";
 
 type VisualizadorMidiaProps = {
   midia: MidiaPortfolio;
+  placeholder: ReactNode;
   prioridade?: boolean;
 };
 
@@ -33,6 +33,7 @@ function extrairEmbed(url?: string, provedor?: MidiaPortfolio["provedor"]) {
 
 export function VisualizadorMidia({
   midia,
+  placeholder,
   prioridade = false,
 }: VisualizadorMidiaProps) {
   const t = useTranslations("portfolio");
@@ -43,7 +44,7 @@ export function VisualizadorMidia({
   if (midia.tipo === "video") {
     if (reproduzindo && embed) {
       return (
-        <div className="aspect-video overflow-hidden rounded-xl bg-superficie">
+        <div className="bg-superficie aspect-video overflow-hidden rounded-xl">
           <iframe
             src={`${embed}?autoplay=1`}
             title={midia.alt}
@@ -67,13 +68,13 @@ export function VisualizadorMidia({
             priority={prioridade}
           />
         ) : (
-          <MidiaPlaceholder rotulo={midia.alt} className="rounded-xl" />
+          placeholder
         )}
         {embed ? (
           <button
             type="button"
             onClick={() => setReproduzindo(true)}
-            className="absolute inset-0 flex items-center justify-center bg-fundo/40 text-sm font-semibold text-tinta transition hover:bg-fundo/55"
+            className="bg-fundo/40 text-tinta hover:bg-fundo/55 absolute inset-0 flex items-center justify-center text-sm font-semibold transition"
           >
             {t("reproduzirVideo")}
           </button>
@@ -97,5 +98,5 @@ export function VisualizadorMidia({
     );
   }
 
-  return <MidiaPlaceholder rotulo={midia.alt} className="rounded-xl" />;
+  return placeholder;
 }

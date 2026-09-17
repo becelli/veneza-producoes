@@ -1,6 +1,9 @@
 import { getTranslations } from "next-intl/server";
 
-import { GradePortfolio } from "~/components/portfolio/GradePortfolio";
+import {
+  GradePortfolio,
+  isFiltroPortfolio,
+} from "~/components/portfolio/GradePortfolio";
 import { HeroInterno } from "~/components/secoes/HeroInterno";
 import { Container } from "~/components/ui/Container";
 import { obterPortfolio } from "~/lib/conteudo";
@@ -15,8 +18,19 @@ export async function generateMetadata() {
   });
 }
 
-export default async function PortfolioPage() {
+type PortfolioPageProps = {
+  searchParams: Promise<{ segmento?: string | string[] }>;
+};
+
+export default async function PortfolioPage({
+  searchParams,
+}: PortfolioPageProps) {
   const t = await getTranslations();
+  const params = await searchParams;
+  const bruto = Array.isArray(params.segmento)
+    ? params.segmento[0]
+    : params.segmento;
+  const segmento = bruto && isFiltroPortfolio(bruto) ? bruto : "todos";
   const itens = await obterPortfolio();
 
   return (
@@ -30,7 +44,7 @@ export default async function PortfolioPage() {
         ]}
       />
       <Container className="py-12 sm:py-16">
-        <GradePortfolio itens={itens} />
+        <GradePortfolio itens={itens} segmentoInicial={segmento} />
       </Container>
     </>
   );

@@ -1,6 +1,4 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 
 import { DataEvento } from "~/components/agenda/DataEvento";
 import { Botao } from "~/components/ui/Botao";
@@ -12,24 +10,26 @@ type CartaoEventoProps = {
   evento: EventoAgenda;
 };
 
-export function CartaoEvento({ evento }: CartaoEventoProps) {
-  const t = useTranslations("agenda");
+export async function CartaoEvento({ evento }: CartaoEventoProps) {
+  const t = await getTranslations("agenda");
 
   return (
-    <article className="grid gap-4 rounded-2xl border border-linha bg-elevado p-4 shadow-suave transition duration-300 hover:border-topazio/40 hover:brilho-topazio sm:grid-cols-[auto_1fr] sm:p-6">
+    <article className="border-linha bg-elevado shadow-suave hover:border-topazio/40 hover:brilho-topazio grid gap-4 rounded-2xl border p-4 transition duration-300 sm:grid-cols-[auto_1fr] sm:p-6">
       <DataEvento iso={evento.inicio} fusoHorario={evento.fusoHorario} />
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-2">
-          <h3 className="font-serif text-2xl text-tinta">{evento.titulo}</h3>
-          <span className="rounded-full border border-topazio/30 bg-fundo/40 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-topazio-claro">
+          <h3 className="text-tinta font-serif text-2xl">{evento.titulo}</h3>
+          <span className="border-topazio/30 bg-fundo/40 text-topazio-claro rounded-full border px-2.5 py-1 text-xs font-semibold tracking-wide uppercase">
             {t(`status.${evento.status}`)}
           </span>
         </div>
-        <p className="mt-2 text-sm text-tinta-suave">
+        <p className="text-tinta-suave mt-2 text-sm">
           {formatarDataHoraEvento(evento.inicio, evento.fusoHorario)} ·{" "}
           {evento.local.nome}, {evento.local.cidade}/{evento.local.uf}
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-tinta">{evento.resumo}</p>
+        <p className="text-tinta mt-3 text-sm leading-relaxed">
+          {evento.resumo}
+        </p>
         {evento.imagem?.url ? null : (
           <div className="mt-4 max-w-md">
             <MidiaPlaceholder

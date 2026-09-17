@@ -22,6 +22,7 @@ export function Reveal({
 
   return (
     <motion.div
+      data-reveal
       className={className}
       initial={reduzir ? false : { opacity: 0, y }}
       whileInView={reduzir ? undefined : { opacity: 1, y: 0 }}
@@ -83,6 +84,7 @@ export function RevealItem({
 
   return (
     <motion.div
+      data-reveal
       className={className}
       variants={{
         oculto: reduzir ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 },

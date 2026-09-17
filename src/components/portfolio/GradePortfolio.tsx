@@ -1,15 +1,13 @@
-"use client";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
-
+import { RevealItem, RevealStagger } from "~/components/motion/Reveal";
 import { CartaoPortfolio } from "~/components/portfolio/CartaoPortfolio";
 import type { SegmentoPortfolio } from "~/content/servicos";
-import type { ItemPortfolio } from "~/types/conteudo";
 import { cn } from "~/lib/utils";
+import type { ItemPortfolio } from "~/types/conteudo";
 
-const filtros = [
+export const filtrosPortfolio = [
   "todos",
   "musica",
   "teatro",
@@ -17,25 +15,30 @@ const filtros = [
   "musica-sacra",
 ] as const;
 
-type Filtro = (typeof filtros)[number];
+export type FiltroPortfolio = (typeof filtrosPortfolio)[number];
 
 type GradePortfolioProps = {
   itens: ItemPortfolio[];
   segmentoInicial?: SegmentoPortfolio | "todos";
 };
 
-export function GradePortfolio({
+export function isFiltroPortfolio(valor: string): valor is FiltroPortfolio {
+  return (filtrosPortfolio as readonly string[]).includes(valor);
+}
+
+export function hrefFiltroPortfolio(filtro: FiltroPortfolio) {
+  return filtro === "todos" ? "/portfolio" : `/portfolio?segmento=${filtro}`;
+}
+
+export async function GradePortfolio({
   itens,
   segmentoInicial = "todos",
 }: GradePortfolioProps) {
-  const t = useTranslations("portfolio");
-  const [filtro, setFiltro] = useState<Filtro>(segmentoInicial);
-  const reduzir = useReducedMotion();
-
-  const filtrados = useMemo(() => {
-    if (filtro === "todos") return itens;
-    return itens.filter((item) => item.segmento === filtro);
-  }, [filtro, itens]);
+  const t = await getTranslations("portfolio");
+  const filtrados =
+    segmentoInicial === "todos"
+      ? itens
+      : itens.filter((item) => item.segmento === segmentoInicial);
 
   return (
     <div>
@@ -44,45 +47,36 @@ export function GradePortfolio({
         aria-label={t("filtros")}
         className="mb-8 flex flex-wrap gap-2"
       >
-        {filtros.map((item) => (
-          <button
+        {filtrosPortfolio.map((item) => (
+          <Link
             key={item}
-            type="button"
-            onClick={() => setFiltro(item)}
-            aria-pressed={filtro === item}
+            href={hrefFiltroPortfolio(item)}
+            scroll={false}
+            aria-current={segmentoInicial === item ? "page" : undefined}
             className={cn(
               "inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition duration-300",
-              filtro === item
+              segmentoInicial === item
                 ? "bg-topazio text-fundo"
-                : "bg-elevado text-tinta-suave ring-1 ring-linha hover:text-tinta hover:ring-topazio",
+                : "bg-elevado text-tinta-suave ring-linha hover:text-tinta hover:ring-topazio ring-1",
             )}
           >
             {t(`segmentos.${item}`)}
-          </button>
+          </Link>
         ))}
       </div>
 
       {filtrados.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-linha bg-elevado p-8 text-center text-tinta-suave">
+        <p className="border-linha bg-elevado text-tinta-suave rounded-2xl border border-dashed p-8 text-center">
           {t("vazio")}
         </p>
       ) : (
-        <ul className="grid gap-6 sm:grid-cols-2">
-          <AnimatePresence mode="popLayout">
-            {filtrados.map((item) => (
-              <motion.li
-                key={item._id}
-                layout={!reduzir}
-                initial={reduzir ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduzir ? undefined : { opacity: 0, scale: 0.98 }}
-                transition={{ duration: reduzir ? 0 : 0.35 }}
-              >
-                <CartaoPortfolio item={item} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </ul>
+        <RevealStagger className="grid gap-6 sm:grid-cols-2">
+          {filtrados.map((item) => (
+            <RevealItem key={item._id}>
+              <CartaoPortfolio item={item} />
+            </RevealItem>
+          ))}
+        </RevealStagger>
       )}
     </div>
   );
