@@ -19,6 +19,8 @@ export default function GestaoPage() {
         <p className="text-sm text-slate-600">
           Enquanto o CMS não estiver configurado, o site público usa conteúdo
           local de fallback (Agenda, Portfólio e oportunidades demonstrativas).
+          Depois de conectar o projeto, convide o editor (papel Editor) e
+          compartilhe o guia em <code>docs/EDITOR.md</code>.
         </p>
       </main>
     );

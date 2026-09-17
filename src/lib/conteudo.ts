@@ -36,8 +36,24 @@ async function consultarSanity<T>(
 }
 
 export async function obterConfiguracoes(): Promise<ConfiguracoesSite> {
-  const dados = await consultarSanity<ConfiguracoesSite>(consultaConfiguracoes);
-  return dados ?? configuracoesFallback;
+  const dados = await consultarSanity<Partial<ConfiguracoesSite> | null>(
+    consultaConfiguracoes,
+  );
+  if (!dados) return configuracoesFallback;
+
+  return {
+    nome: dados.nome ?? configuracoesFallback.nome,
+    nomeLegal: dados.nomeLegal ?? configuracoesFallback.nomeLegal,
+    email: dados.email ?? configuracoesFallback.email,
+    whatsapp: dados.whatsapp ?? configuracoesFallback.whatsapp,
+    endereco: {
+      linha: dados.endereco?.linha ?? configuracoesFallback.endereco.linha,
+      cidade: dados.endereco?.cidade ?? configuracoesFallback.endereco.cidade,
+      uf: dados.endereco?.uf ?? configuracoesFallback.endereco.uf,
+      urlMapa: dados.endereco?.urlMapa ?? configuracoesFallback.endereco.urlMapa,
+    },
+    redesSociais: dados.redesSociais ?? configuracoesFallback.redesSociais,
+  };
 }
 
 export async function obterAgendaFutura(): Promise<EventoAgenda[]> {

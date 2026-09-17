@@ -86,7 +86,9 @@ export default async function ContatoPage() {
                 <dt className="font-semibold text-tinta">
                   {t("contato.endereco")}
                 </dt>
-                <dd className="text-tinta-suave">{config.endereco.linha}</dd>
+                <dd className="text-tinta-suave">
+                  {config.endereco?.linha || t("contato.mapaTexto")}
+                </dd>
               </div>
             </dl>
           </div>

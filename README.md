@@ -44,11 +44,20 @@ Sem `NEXT_PUBLIC_SANITY_PROJECT_ID`, o site usa conteúdo local de fallback.
 
 ## CMS (Sanity)
 
-1. Crie um projeto em [sanity.io](https://www.sanity.io)
-2. Preencha `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`
-3. Opcional: `SANITY_API_TOKEN`, `SANITY_REVALIDATE_SECRET`
-4. Acesse `/gestao` e publique Agenda/Portfólio/oportunidades/configurações
-5. Configure webhook de publicação apontando para `/api/revalidar-conteudo` com header `x-sanity-secret`
+Editores não técnicos publicam Agenda, Portfólio, oportunidades e dados de contato em `/gestao`. Guia para o editor: [docs/EDITOR.md](docs/EDITOR.md).
+
+1. Crie um projeto (plano gratuito) em [sanity.io](https://www.sanity.io)
+2. Em `.env` e na Vercel (Preview + Production), preencha:
+   - `NEXT_PUBLIC_SANITY_PROJECT_ID`
+   - `NEXT_PUBLIC_SANITY_DATASET` (`production`)
+   - `SANITY_API_TOKEN` — token **Viewer** (leitura), se o dataset não for público
+   - `SANITY_REVALIDATE_SECRET` — string aleatória compartilhada com o webhook
+3. Em [manage.sanity.io](https://www.sanity.io/manage) → projeto → **Members**: convide a pessoa responsável pelo conteúdo com o papel **Editor** (não Administrator)
+4. Acesse `/gestao` e publique Configurações, Agenda, Portfólio e oportunidades
+5. Webhook de publicação (API → Webhooks no painel Sanity):
+   - URL: `https://<domínio>/api/revalidar-conteudo`
+   - Trigger: create / update / delete (documentos publicados)
+   - Header: `x-sanity-secret` = valor de `SANITY_REVALIDATE_SECRET`
 
 ## Formulários
 

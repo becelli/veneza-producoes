@@ -16,8 +16,9 @@
 
 ## Infraestrutura
 
-- [ ] Projeto Sanity + membros da equipe
-- [ ] Webhook Sanity → `/api/revalidar-conteudo` com `x-sanity-secret`
+- [ ] Projeto Sanity + envs (`NEXT_PUBLIC_SANITY_PROJECT_ID`, dataset, token, `SANITY_REVALIDATE_SECRET`)
+- [ ] Convidar editor em manage.sanity.io com papel **Editor** (ver [EDITOR.md](EDITOR.md))
+- [ ] Webhook Sanity → `/api/revalidar-conteudo` com header `x-sanity-secret`
 - [ ] Conta Resend + domínio remetente verificado
 - [ ] Cloudflare Turnstile (site key + secret)
 - [ ] Projeto Vercel (região `gru1`), domínio e envs Preview/Production

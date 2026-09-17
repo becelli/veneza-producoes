@@ -15,6 +15,8 @@ export const oportunidadeType = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
+      description:
+        "Clique em Generate (Gerar) para criar a partir do título. Não precisa editar.",
       options: { source: "titulo", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
@@ -63,6 +65,8 @@ export const oportunidadeType = defineType({
       name: "publicada",
       title: "Publicada",
       type: "boolean",
+      description:
+        "Só aparece no site se estiver marcada e você clicar em Publish (Publicar).",
       initialValue: false,
     }),
   ],

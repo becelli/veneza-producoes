@@ -9,6 +9,7 @@ export const configuracoesSiteType = defineType({
       name: "nome",
       title: "Nome",
       type: "string",
+      description: "Nome exibido no site (ex.: Veneza Produções).",
       validation: (rule) => rule.required(),
     }),
     defineField({
@@ -27,7 +28,7 @@ export const configuracoesSiteType = defineType({
       title: "WhatsApp (apenas dígitos, com DDI)",
       type: "string",
       description:
-        "Não use o número placeholder 5518999999999 em produção.",
+        "Somente números, com código do país. Ex.: 5518991234567 para +55 18 99123-4567. Sem espaços, parênteses ou hífens. Não use o placeholder 5518999999999.",
       validation: (rule) =>
         rule.required().custom((valor) => {
           if (valor === "5518999999999") {
@@ -40,11 +41,23 @@ export const configuracoesSiteType = defineType({
       name: "endereco",
       title: "Endereço",
       type: "object",
+      description:
+        "Aparece no rodapé e na página de contato. Preencha ao menos a linha (ex.: Andradina, SP — Brasil).",
       fields: [
-        defineField({ name: "linha", title: "Linha", type: "string" }),
+        defineField({
+          name: "linha",
+          title: "Linha",
+          type: "string",
+          description: "Texto curto do endereço público.",
+        }),
         defineField({ name: "cidade", title: "Cidade", type: "string" }),
         defineField({ name: "uf", title: "UF", type: "string" }),
-        defineField({ name: "urlMapa", title: "URL do mapa", type: "url" }),
+        defineField({
+          name: "urlMapa",
+          title: "URL do mapa",
+          type: "url",
+          description: "Link do Google Maps. Pode ficar em branco.",
+        }),
       ],
     }),
     defineField({

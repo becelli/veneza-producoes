@@ -15,6 +15,8 @@ export const eventoAgendaType = defineType({
       name: "slug",
       title: "Slug",
       type: "slug",
+      description:
+        "Clique em Generate (Gerar) para criar a partir do título. Não precisa editar.",
       options: { source: "titulo", maxLength: 96 },
       validation: (rule) => rule.required(),
     }),
@@ -83,6 +85,7 @@ export const eventoAgendaType = defineType({
       name: "imagem",
       title: "Imagem",
       type: "imagemComAlt",
+      description: "Cartaz ou foto do evento. Preencha o texto alternativo.",
     }),
     defineField({
       name: "urlIngressos",
@@ -119,6 +122,8 @@ export const eventoAgendaType = defineType({
       name: "publicado",
       title: "Publicado",
       type: "boolean",
+      description:
+        "Só aparece no site se estiver marcado e você clicar em Publish (Publicar).",
       initialValue: false,
     }),
   ],

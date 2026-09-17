@@ -10,6 +10,8 @@ export const imagemComAltType = defineType({
       name: "alt",
       title: "Texto alternativo (obrigatório)",
       type: "string",
+      description:
+        "Descreva a imagem para quem não consegue vê-la. Ex.: Orquestra no palco com iluminação dourada.",
       validation: (rule) =>
         rule.custom((valor, contexto) => {
           const parent = contexto.parent as { asset?: unknown } | undefined;

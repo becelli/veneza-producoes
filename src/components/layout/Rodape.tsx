@@ -80,7 +80,7 @@ export async function Rodape() {
                 </p>
               ) : null}
             </li>
-            <li>{config.endereco.linha}</li>
+            <li>{config.endereco?.linha || t("rodape.endereco")}</li>
           </ul>
         </div>
       </Container>
